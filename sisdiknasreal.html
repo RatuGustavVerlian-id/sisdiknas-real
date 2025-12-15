@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISTEM PENDIDIKAN NASIONAL "REAL"</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background:#f4f6f8;
+}
+header{
+  background:#2c3e50;
+  color:white;
+  padding:15px;
+}
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.menu{
+  display:flex;
+  gap:15px;
+}
+.menu div{
+  cursor:pointer;
+}
+.hamburger{
+  display:none;
+  font-size:24px;
+  cursor:pointer;
+}
+.mobile-menu{
+  display:none;
+  background:#34495e;
+  padding:10px;
+}
+.mobile-menu div{
+  padding:8px 0;
+  cursor:pointer;
+}
+section{
+  display:none;
+  padding:20px;
+  animation: fade 0.4s;
+}
+section.active{
+  display:block;
+}
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+.mood button{
+  font-size:18px;
+  padding:10px;
+  margin:5px;
+  border:none;
+  cursor:pointer;
+  transition:0.3s;
+}
+.mood button:hover{
+  transform:scale(1.1);
+}
+.mood button.active{
+  background:#27ae60;
+  color:white;
+}
+.accordion{
+  background:#ecf0f1;
+  margin-bottom:10px;
+  padding:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.panel{
+  display:none;
+  background:white;
+  padding:10px;
+}
+@media(max-width:768px){
+  .menu{display:none;}
+  .hamburger{display:block;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>SISTEM PENDIDIKAN NASIONAL "REAL"</h2>
+  <p>Nama Guru: Ratu Gustav Verlian (J1D025034)</p>
+  <nav>
+    <div class="menu">
+      <div onclick="showSection('beranda')">Beranda</div>
+      <div onclick="showSection('pendahuluan')">Pendahuluan</div>
+      <div onclick="showSection('materi')">Materi</div>
+      <div onclick="showSection('penutup')">Penutup</div>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div onclick="showSection('beranda')">Beranda</div>
+  <div onclick="showSection('pendahuluan')">Pendahuluan</div>
+  <div onclick="showSection('materi')">Materi</div>
+  <div onclick="showSection('penutup')">Penutup</div>
+</div>
+
+<section id="beranda" class="active">
+  <h2>Menuju Pendidikan Nyata yang Kritis dan Solutif</h2>
+  <p>
+    Sistem Pendidikan Nasional "REAL" hadir sebagai jawaban atas tantangan pendidikan
+    yang masih berfokus pada teori.
+  </p>
+
+  <h3>Bagaimana perasaanmu hari ini?</h3>
+  <div class="mood">
+    <button onclick="mood('sedih',this)">😢 Sedih</button>
+    <button onclick="mood('biasa',this)">😐 Biasa Saja</button>
+    <button onclick="mood('senang',this)">😊 Senang</button>
+  </div>
+  <p id="moodText"></p>
+</section>
+
+<section id="pendahuluan">
+  <h2>Pendahuluan</h2>
+  <p>
+    Tujuan pembelajaran materi ini adalah memahami konsep Sisdiknas REAL
+    dan pentingnya berpikir kritis.
+  </p>
+</section>
+
+<section id="materi">
+  <h2>Materi Pembelajaran</h2>
+
+  <div class="accordion" onclick="toggleAccordion(0)">Pendahuluan</div>
+  <div class="panel">
+    <p>
+      Sistem Pendidikan Nasional REAL menekankan pembelajaran kritis,
+      aplikatif, dan berbasis masalah nyata.
+    </p>
+  </div>
+
+  <div class="accordion" onclick="toggleAccordion(1)">Komponen Utama</div>
+  <div class="panel">
+    <p>
+      Pendidikan formal, nonformal, dan informal dipandang sebagai satu kesatuan
+      dalam membentuk pemikiran kritis peserta didik.
+    </p>
+  </div>
+
+  <div class="accordion" onclick="toggleAccordion(2)">Standar Kompetensi Lulusan</div>
+  <div class="panel">
+    <p>
+      Lulusan memiliki kompetensi CERDAS: cermat, etis, dan solutif.
+    </p>
+  </div>
+</section>
+
+<section id="penutup">
+  <h2>Penutup</h2>
+  <p>
+    Sisdiknas REAL diharapkan mampu melahirkan lulusan yang tidak hanya
+    pintar teori, tetapi siap menghadapi realitas kehidupan.
+  </p>
+</section>
+
+<script>
+function showSection(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.getElementById("mobileMenu").style.display="none";
+}
+function toggleMenu(){
+  let m=document.getElementById("mobileMenu");
+  m.style.display = m.style.display==="block"?"none":"block";
+}
+function mood(type,btn){
+  document.querySelectorAll(".mood button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  let text={
+    sedih:"Tetap semangat, belajar adalah proses 💙",
+    biasa:"Yuk lanjut belajar dengan tenang 🌱",
+    senang:"Mantap! Energi positif bikin belajar makin seru ✨"
+  };
+  document.getElementById("moodText").innerText=text[type];
+}
+function toggleAccordion(i){
+  let panels=document.querySelectorAll(".panel");
+  panels[i].style.display = panels[i].style.display==="block"?"none":"block";
+}
+</script>
+
+</body>
+</html>
